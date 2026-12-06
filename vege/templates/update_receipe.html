@@ -1,0 +1,55 @@
+{% extends "base.html" %} 
+{% block title%} Receipes {% endblock title%} 
+{% block body %}
+
+<div class="container ">
+  <div class="row justify-content-center">
+    
+
+    <div class="col-lg-4 p-3 mt-3 shadow">
+      <h3 class="my-3">Update Receipe </h3>
+      <form method="post" enctype="multipart/form-data">
+        {%  csrf_token %}
+        <div class="mb-3">
+          <label for="receipe_name" class="form-label">Receipe Name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="receipe_name"
+            name="receipe_name"
+            value="{{receipe.receipe_name}}"
+          />
+        </div>
+        <div class="mb-3">
+          <label for="receipe_desc" class="form-label"
+            >Receipe Description</label
+          >
+          <textarea
+            class="form-control"
+            name="receipe_desc"
+            id="receipe_desc"
+          > {{receipe.receipe_desc}} </textarea>
+        </div>
+        <div class="mb-3">
+          <label for="receipe_image" class="form-label"
+            >Receipe Image</label
+          >
+          <input
+            class="form-control"
+            type="file"
+            name="receipe_image"
+            
+          />
+        </div>
+
+        <button type="submit" class="btn btn-success btn-sm">Update</button>
+        <a href="/receipes/" class="btn btn-secondary btn-sm">Cancel</a>
+      </form>
+    </div>
+  
+
+  
+  </div>
+</div>
+
+{% endblock body %}

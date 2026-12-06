@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title%} Home {% endblock title%} 
+{% block body %}
+{% load static %}
+
+
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-1">
+          <img class="mb-4" src="{% static '1.avif' %}" alt="" width="72" height="57">
+        </div>
+        <div class="col-lg-4">
+          <h2>Welocome to {{request.user}}</h2>
+        </div>
+      </div>
+    <h2 class='my-3'>Student details!</h2>
+
+    <table class="table mt-3">
+  <thead>
+    <tr>
+      <th scope="col">SI No.</th>
+      <th scope="col">Name</th>
+      <th scope="col">Age</th>
+      <th scope="col">Can Vote</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for people in peoples %}
+    <tr>
+      <th >{{forloop.counter}}</th>
+      <td>{{people.name}}</td>
+      <td>{{people.age}}</td>
+      <td {% if people.age >= 18 %} 
+          style="background:green; color:white"  
+        {% else %} 
+          style="background:red; color:white" 
+        {% endif %}>
+
+        {% if people.age >= 18 %}
+          &#128070;
+          <h4>Eligible for vote</h4> 
+        {% else %}
+          &#128071
+          <h4>Not eligible for vote</h4> 
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{{text | truncatechars:100}}
+
+{% if 'Apple' in fruits %}
+  <h2>Available</h2>
+{% else %}
+  <h2>Not Available</h2>
+{% endif %}
+
+</div>
+
+{% endblock body %}
+    

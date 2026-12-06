@@ -1,0 +1,93 @@
+{% extends "base.html" %} 
+{% block title%} Receipes {% endblock title%} 
+{% block body %}
+
+<div class="container">
+  <div class="row">
+    <h3 class="my-3">Add Receipe </h3>
+
+    <div class="col-lg-3">
+      
+      <form method="post" enctype="multipart/form-data">
+        {%  csrf_token %}
+        <div class="mb-3">
+          <label for="receipe_name" class="form-label">Receipe Name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="receipe_name"
+            name="receipe_name"
+            required
+          />
+        </div>
+        <div class="mb-3">
+          <label for="receipe_desc" class="form-label"
+            >Receipe Description</label
+          >
+          <textarea
+            class="form-control"
+            name="receipe_desc"
+            id="receipe_desc"
+            required
+          ></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="receipe_image" class="form-label"
+            >Receipe Image</label
+          >
+          <input
+            class="form-control"
+            type="file"
+            name="receipe_image"
+            
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+  
+
+  <div class="col-lg-9">
+    <div class="row">
+      <div class="col-lg-4">
+        <h6>Serch Food</h6>
+        <form class="d-flex">
+        <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
+      </div>
+    </div>
+
+  <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">SI. No.</th>
+      <th scope="col">Receipe Name</th>
+      <th scope="col">Receipe Description</th>
+      <th scope="col">Receipe Image</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for rec_item in receipes %}
+    <tr>
+      <th >{{rec_item.id}}</th> 
+      <td><strong>{{rec_item.receipe_name}}</strong></td>
+      <td>{{rec_item.receipe_desc}}</td>
+      <td><img src="{{rec_item.receipe_image.url}}" width="100" height="80" alt="{{rec_item.receipe_name}}"></td>
+      <td>
+        <div class="btn-group" role="group" aria-label="Basic mixed styles example">
+          <a href="/update_receipe/{{rec_item.id}}" class="btn btn-success btn-sm">Update</a>
+          <a href="/delete_receipe/{{rec_item.id}}" class="btn btn-danger btn-sm">Delete</a>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+  </div>
+  </div>
+</div>
+
+{% endblock body %}
