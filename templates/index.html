@@ -6,16 +6,9 @@
 
 
     <div class="container">
-      <div class="row">
-        <div class="col-lg-1">
-          <img class="mb-4" src="{% static '1.avif' %}" alt="" width="72" height="57">
-        </div>
-        <div class="col-lg-4">
-          <h2>Welocome to {{request.user}}</h2>
-        </div>
-      </div>
-    <h2 class='my-3'>Student details!</h2>
-
+    <h2 class='my-3'>Student details! <img class="mb-4" src="{% static '1.avif' %}" alt="" width="32" height="32"></h2>
+<div class="row">
+  <div class="col-lg-6">
     <table class="table mt-3">
   <thead>
     <tr>
@@ -39,23 +32,45 @@
 
         {% if people.age >= 18 %}
           &#128070;
-          <h4>Eligible for vote</h4> 
+          <span>Eligible for vote</span> 
         {% else %}
           &#128071
-          <h4>Not eligible for vote</h4> 
+          <span>Not eligible for vote</span> 
         {% endif %}
       </td>
     </tr>
     {% endfor %}
   </tbody>
 </table>
+</div>
+<div class="col-lg-6">
 
+  {% if user.is_authenticated %}
+<div class="row justify-content-center align-items-center">
+
+
+
+    
+
+    {% if profile and profile.profile_image %}
+
+        <img src="{{ profile.profile_image.url }}" class="profile-img1" alt="profile-img" />
+        <h2 class="text-center">{{ user.first_name }}</h2>
+
+    {% endif %}
+  
+  </div>
+
+{% endif %} 
+
+</div>
+</div>
 {{text | truncatechars:100}}
 
 {% if 'Apple' in fruits %}
-  <h2>Available</h2>
+  <h6>Available</h6>
 {% else %}
-  <h2>Not Available</h2>
+  <h6>Not Available</h6>
 {% endif %}
 
 </div>

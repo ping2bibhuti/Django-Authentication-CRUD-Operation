@@ -76,6 +76,19 @@ body {
     <img class="mb-4" src="{% static '1.avif' %}" alt="" width="72" height="57">
     <h1 class="h3 mb-3 fw-normal">Please sign in</h1>
 
+    {% if messages %}
+  {% for message in messages %}
+
+{% if message.tags == 'error' %}
+<div class="alert alert-danger p-0" role="alert">
+  {{ message }}
+</div>
+{% endif %}
+
+  {% endfor %}
+
+{% endif %}
+
     <div class="form-floating">
       <input type="text" class="form-control" id="username" name="username" placeholder="User name">
       <label for="username">User name</label>
@@ -84,6 +97,12 @@ body {
       <input type="password" class="form-control" id="password" name="password" placeholder="Password">
       <label for="password">Password</label>
     </div>
+
+    <div class="form-floating">
+      <p>Already have an account? <a href="register">Sign up.</a></p>
+    </div>
+
+
 
    
     <button class="w-100 btn btn-lg btn-primary" type="submit">Sign in</button>

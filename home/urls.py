@@ -12,6 +12,7 @@ urlpatterns = [
     path('update_receipe/<id>/', update_receipe, name="update_receipe"),
     path('login', loginUser, name='login'),
     path('logout', logoutUser, name='logout'),
+    path('register', registerUser, name='register'),
 ]
 
 
